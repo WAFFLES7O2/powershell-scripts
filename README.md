@@ -1,4 +1,4 @@
-## Detect-CVE-2026-142748.
+## Detect-CVE-2026-142748
 
 Detect-CVE-2026-142748.ps1 inventories local IIS and classic ASP.NET and checks the 32-bit and 64-bit System.Web.dll files against provisional version thresholds on Windows Server 2016, 2019, 2022, and 2025. A below-threshold DLL can flag a host even when IIS is stopped. The script does not test internet exposure or install patches. Treat its results as triage, not proof of vulnerability or patch status; verify the applicable update with Microsoft.
 
