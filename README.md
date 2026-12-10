@@ -7,4 +7,9 @@ Detect-CVE-2026-142748.ps1 inventories local IIS and classic ASP.NET and checks 
 
 ## Active Directory bulk password reset
 
-[`Reset-AllADPasswords.ps1`](Reset-AllADPasswords.ps1) inventories enabled on-premises AD users by default without changing passwords. It requires Windows PowerShell 5.1 and the ActiveDirectory module. Execution mode attempts to reset passwords for all enabled users in scope, including privileged accounts and service accounts, and saves generated passwords to a **plaintext** `Passwords.csv` under `C:\Temp\AD-PasswordReset` by default. Review the inventory and service dependencies first, and keep the CSV and run logs out of Git. A reported failure can still mean the password changed if a subsequent step failed; consult `ResetApplied` in `Results.csv`.
+[`Reset-AllADPasswords.ps1`](Reset-AllADPasswords.ps1) requires Windows PowerShell 5.1 and the ActiveDirectory module.
+
+- **Dry run (default):** Run `.\Reset-AllADPasswords.ps1` without `-Execute` to see which enabled on-premises AD users would be affected. It displays those accounts, exports them to `Inventory.csv`, and records the run in `Activity.log` and `Transcript.log`. **No passwords are changed.**
+- **Live reset:** The `-Execute` switch is required to change passwords. It attempts to reset all enabled users in scope, including privileged accounts and service accounts, and writes generated passwords to a **plaintext** `Passwords.csv`. Review the dry-run inventory and service dependencies first. A reported failure can still mean the password changed if a subsequent step failed; check `ResetApplied` in `Results.csv`.
+
+By default, output goes to a timestamped run folder under `C:\Temp\AD-PasswordReset`. Keep the inventory, logs, and password CSV out of Git.
